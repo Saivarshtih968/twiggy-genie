@@ -1,11 +1,35 @@
 
 from fastapi import FastAPI
+from app.api.profile import router as profile_router
 from app.config import settings
+from app.api.auth import router as auth_router
+from app.api.eval import router as eval_router
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description="AI-powered food ordering platform using MCP."
+)
+
+
+# Register authentication routes
+app.include_router(
+    auth_router,
+    prefix=settings.API_PREFIX
+)
+
+
+# Register profile routes
+app.include_router(
+    profile_router,
+    prefix=settings.API_PREFIX
+)
+
+
+# Register evaluation routes
+app.include_router(
+    eval_router,
+    prefix=settings.API_PREFIX
 )
 
 

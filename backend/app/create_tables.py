@@ -1,13 +1,10 @@
 
 from app.database import Base, engine
 
-# Import models so SQLAlchemy registers them
-from app.models.restaurant import Restaurant
-from app.models.dish import Dish
+# Import all models so SQLAlchemy registers their tables
+from app.models import Restaurant, Dish, User, UserProfile
 
-def create_tables():
-    Base.metadata.create_all(bind=engine)
-    print("Database tables created successfully!")
+# Create any tables that do not already exist
+Base.metadata.create_all(bind=engine)
 
-if __name__ == "__main__":
-    create_tables()
+print("Database tables created successfully!")

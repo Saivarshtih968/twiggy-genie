@@ -7,3 +7,5 @@ pydantic-settings
 python-dotenv
 python-multipart
 email-validator
+PyJWT[crypto]
+pwdlib[argon2]
