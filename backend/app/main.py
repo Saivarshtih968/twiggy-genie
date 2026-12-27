@@ -9,7 +9,9 @@ from app.api.cart import router as cart_router
 from app.api.orders import router as orders_router
 from contextlib import asynccontextmanager
 from app.mcp_server import mcp, authenticated_mcp_app
-
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -51,14 +53,19 @@ app.include_router(cart_router, prefix=settings.API_PREFIX)
 app.include_router(orders_router, prefix=settings.API_PREFIX)
 
 
-app.mount("/mcp", authenticated_mcp_app)
+
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+
+app.mount(
+    "/frontend",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="frontend"
+)
 
 @app.get("/")
 def root():
-    return {
-        "message": "Welcome to Twiggy Genie API",
-        "status": "running"
-    }
+    return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 
 @app.get("/api/health")
@@ -67,3 +74,4 @@ def health_check():
         "status": "healthy",
         "application": settings.APP_NAME
     }
+app.mount("/", authenticated_mcp_app)

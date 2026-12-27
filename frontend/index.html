@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie | Smart Food Ordering</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">🥗 Twiggy <span>Genie</span></div>
+        <div class="tagline">Your cravings, intelligently served.</div>
+        <button onclick="loadCart()">🛒 View Cart</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover food you'll love.</h1>
+            <p>Smart recommendations. Dietary-aware ordering. Powered by AI.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Start ordering</h2>
+            <div class="controls">
+                <input id="city" value="Hyderabad" placeholder="Your city">
+                <select id="diet">
+                    <option value="veg">Vegetarian</option>
+                    <option value="jain">Jain</option>
+                    <option value="eggetarian">Eggetarian</option>
+                    <option value="nonveg">Non-vegetarian</option>
+                </select>
+                <input id="budget" type="number" value="500" min="1" placeholder="Budget (₹)">
+                <input id="allergens" placeholder="Allergens (comma separated)">
+                <button onclick="startOrdering()">Find food</button>
+            </div>
+            <p id="status" class="status">Enter your preferences to get started.</p>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+                <h2>Restaurants</h2>
+                <div id="restaurants" class="cards">
+                    <p>Restaurants will appear here.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Menu</h2>
+                <div id="menu">
+                    <p>Select a restaurant to view its menu.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Your cart</h2>
+            <div id="cart">
+                <p>Your cart is empty.</p>
+            </div>
+            <button onclick="previewOrder()">Preview order</button>
+            <div id="order-preview"></div>
+        </section>
+    </main>
+
+    <footer>© 2026 Twiggy Genie · Smart food ordering</footer>
+    <script src="/frontend/js/app.js"></script>
+</body>
+</html>
